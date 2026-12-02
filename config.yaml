@@ -1,0 +1,134 @@
+data:
+  train_path: data/train.csv
+  test_path: data/test.csv
+  target: Survived
+  id_column: PassengerId
+
+validation:
+  # 1 — Holdout, 5 — Stratified K-Fold
+  n_splits: 5
+  random_state: 42
+
+run:
+  ml: true
+  dl: true
+
+preprocessing:
+  numeric_strategy: median
+  encoding: onehot
+  remove_constant: true
+
+models:
+  logistic_regression:
+    enabled: true
+    params:
+      penalty: l2
+      C: 1.0
+      solver: lbfgs
+      max_iter: 1500
+
+  logistic_regression_l1:
+    enabled: true
+    params:
+      penalty: l1
+      C: 1.0
+      solver: liblinear
+      max_iter: 1500
+
+  logistic_regression_elasticnet:
+    enabled: true
+    params:
+      penalty: elasticnet
+      C: 1.0
+      l1_ratio: 0.5
+      solver: saga
+      max_iter: 5000
+
+  knn:
+    enabled: true
+    params:
+      n_neighbors: 7
+      weights: uniform
+      metric: minkowski
+      p: 2
+
+  decision_tree:
+    enabled: true
+    params:
+      criterion: gini
+      max_depth: 5
+      min_samples_split: 5
+      min_samples_leaf: 3
+
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 350
+      max_depth: 6
+      min_samples_leaf: 3
+      min_samples_split: 2
+      n_jobs: -1
+
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 350
+      learning_rate: 0.04
+      max_depth: 3
+      subsample: 0.85
+      colsample_bytree: 0.85
+      eval_metric: logloss
+      n_jobs: -1
+
+  lightgbm:
+    enabled: true
+    params:
+      n_estimators: 350
+      learning_rate: 0.04
+      num_leaves: 15
+      max_depth: -1
+      colsample_bytree: 0.85
+      n_jobs: -1
+      verbosity: -1
+
+  catboost:
+    enabled: true
+    params:
+      iterations: 350
+      learning_rate: 0.04
+      depth: 4
+      l2_leaf_reg: 3
+      loss_function: Logloss
+      verbose: false
+      allow_writing_files: false
+
+  mlp:
+    enabled: true
+    params:
+      hidden_layer_sizes: [64, 32]
+      activation: relu
+      alpha: 0.01
+      max_iter: 700
+      early_stopping: true
+
+  averaging:
+    enabled: true
+
+  voting:
+    enabled: true
+
+  stacking:
+    enabled: true
+    params:
+      cv: 5
+
+dl:
+  hidden_dim: 32
+  lr: 0.001
+  batch_size: 64
+  epochs: 50
+
+output:
+  directory: outputs
+  submission: submission_5fold.csv
+  results: results_5fold.csv
